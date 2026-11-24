@@ -56,3 +56,11 @@ constexpr uint8_t BTN_PINS[BTN_COUNT] = {
     PIN_CLAMP,
     PIN_VIBR_ON
 };
+// инициализация кнопок
+void init_BUT();
+//Обход кнопок
+void up_BUT();
+//Зажать разжать
+void CLAMPING_CLAMP();
+//обороты мотора
+uint16_t MOTOR_RPM_BUT();
