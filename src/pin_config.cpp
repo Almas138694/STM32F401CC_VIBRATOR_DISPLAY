@@ -14,6 +14,7 @@ Bounce2::Button buttons[BTN_COUNT];
 uint16_t DVS_RPM = 700;
  //инициализация кнопок  
 void init_BUT(){
+  pinMode(PIN_AMPL, INPUT_ANALOG);
   for(uint8_t i = 0; i < BTN_COUNT; i++){
   buttons[i].attach(BTN_PINS[i], INPUT_PULLUP);
   buttons[i].interval(10);
@@ -27,7 +28,7 @@ void up_BUT(){
   }
 }
 //Зажим разжим
-void CLAMPING_CLANP(){
+void CLAMPING_CLAMP(){
 //Разжать
   if(buttons[CLAMP].pressed()){
     //clear();
@@ -41,20 +42,50 @@ void CLAMPING_CLANP(){
 }
 //Обороты мотора
 uint16_t MOTOR_RPM_BUT(){
-if(buttons[DVS_PLUS].isPressed()){ 
-    DVS_RPM = DVS_RPM + 10;
+  static uint32_t lastRepeat = 0; // отчет от последнего события
+  constexpr uint32_t REPEAT_MS = 150;  // время которое должно пройти
+if(buttons[DVS_PLUS].pressed()){
+  DVS_RPM += 10;
 
     if(DVS_RPM > 2000){
       DVS_RPM = 2000;
     }
+  lastRepeat = millis();
+} else if(buttons[DVS_PLUS].isPressed() && millis() - lastRepeat > REPEAT_MS){ 
+    DVS_RPM += 10;
+
+    if(DVS_RPM > 2000){
+      DVS_RPM = 2000;
+    }
+    lastRepeat = millis();
   }
-  if(buttons[DVS_MINUS].isPressed()){
+  if(buttons[DVS_MINUS].pressed()){
+    DVS_RPM = DVS_RPM - 10;
+
+    if(DVS_RPM < 600){
+      DVS_RPM = 600;
+  } 
+  lastRepeat = millis();
+  }else if(buttons[DVS_MINUS].isPressed() && millis() - lastRepeat > REPEAT_MS){
      DVS_RPM = DVS_RPM - 10;
 
     if(DVS_RPM < 600){
       DVS_RPM = 600;
     }
-
+    lastRepeat = millis();
   }
+
   return DVS_RPM;
+}
+
+uint8_t AMPL_ON_OFF(){
+  static bool ON_OFF = false;
+  if(buttons[VIBR_ON].pressed()){
+    ON_OFF = !ON_OFF;
+  }
+  return ON_OFF;
+}
+
+uint16_t PIN_AMPL_COUNT(){
+  return map(analogRead(PIN_AMPL), 0, 1023, 0, 255); 
 }

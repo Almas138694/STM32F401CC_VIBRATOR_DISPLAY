@@ -27,15 +27,17 @@ void setup() {
 
 void loop() {
   //Обход кнопок
-  void up_BUT();
+  up_BUT();
  // Зажать разжать
-  void CLAMPING_CLANP();
+  CLAMPING_CLAMP();
+  //Амплитуда
+  AMPLITUDA();
    //МОТОР, Т мотор
   
-  //  MOTOR(DVS_RPM, ST77XX_GREEN, 50, ST77XX_GREEN);
+  MOTOR(MOTOR_RPM_BUT(), ST77XX_GREEN, 50, ST77XX_GREEN);
   //ГИДРАВЛИКА
   HYDRAULICS(50, ST77XX_GREEN, 20, ST77XX_GREEN);
-
+  
   //ТОПЛИВА ТРАНСМИСИЯ
   onboard_monitor(50, ST77XX_GREEN, 20, ST77XX_GREEN);
 }

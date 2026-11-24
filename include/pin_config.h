@@ -3,16 +3,16 @@
 #include <stdint.h>
 
 //Дисплей
-#define TFT_CS    PA4
-#define TFT_DC    PA3
-#define TFT_RST   PA2
+constexpr uint8_t TFT_CS  =  PA4;
+constexpr uint8_t TFT_DC  =  PA3;
+constexpr uint8_t TFT_RST =  PA2;
 
 //РАДИО
-#define nRF_MOSI  PB15
-#define nRF_MISO  PB14
-#define nRF_SCK   PB13
-#define RF_CE     PB5
-#define RF_CSN    PB12
+constexpr uint8_t nRF_MOSI = PB15;
+constexpr uint8_t nRF_MISO = PB14;
+constexpr uint8_t nRF_SCK =  PB13;
+constexpr uint8_t RF_CE  =   PB5;
+constexpr uint8_t RF_CSN  =  PB12;
 // присвоение цифр для названий
 enum PIN_INDX : uint8_t {
   DVS_PLUS,
@@ -64,3 +64,7 @@ void up_BUT();
 void CLAMPING_CLAMP();
 //обороты мотора
 uint16_t MOTOR_RPM_BUT();
+//вкл выкл амплитуда
+uint8_t AMPL_ON_OFF();
+//Потенциометр
+uint16_t PIN_AMPL_COUNT();

@@ -24,7 +24,10 @@ void display_init(){
 
 // //для стирания по месту по координатам
 //              // |КООРдинаты|длинна, ШИРИНА
-//     tft.fillRect(80, 60-20, 70, 20, ST77XX_BLACK);
+//     tft.fillRect(x = 80, y = 60-20, 70, 20, ST77XX_BLACK);
+void DEL(uint8_t x, uint8_t y){
+   tft.fillRect(x, y-20, 70, 20, ST77XX_BLACK);
+}
 void clear(){
    tft.fillScreen(ST77XX_BLACK);
 }
@@ -121,7 +124,10 @@ void MOTOR(uint16_t RPM, uint16_t color_RPM, int8_t DVS_t, uint16_t color_DVS_t)
   u8g2.setForegroundColor(ST77XX_WHITE);           // белый
   u8g2.setCursor(20, 90);
   u8g2.print("MOTOR RPM ");
-
+  
+   if(RPM < 1000 && RPM == 990){
+     DEL(35, 115);
+   }
   u8g2.setForegroundColor(color_RPM);
   u8g2.setCursor(35, 115);
   u8g2.print(RPM);
@@ -186,4 +192,35 @@ void onboard_monitor(int Fuel_Tank, uint16_t color_T, int Transmission, uint16_t
   u8g2.setCursor(220, 227);
   u8g2.print(Transmission);
 
+}
+
+// амплитуда
+void AMPLITUDA(){
+  static bool flag = false;
+   u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(160, 20);
+  u8g2.print("Amplitude ");
+  if(AMPL_ON_OFF()){
+    if(flag){
+      DEL(250, 20);
+      flag = false;
+    }
+    u8g2.printf("ON");
+  }else{
+    u8g2.printf("OFF");
+    flag = true;
+  }
+  //Вывод значений потенциометра
+  uint16_t amp = PIN_AMPL_COUNT();
+  static uint16_t flag_amp = 0xFFFF;
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(160, 60);
+  if(amp == flag_amp){    
+    return;
+  }
+  DEL(160, 60);
+  u8g2.print(PIN_AMPL_COUNT());
+  flag_amp = amp;
 }

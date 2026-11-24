@@ -12,6 +12,8 @@ void display_init();
 void clear_text(int x, int y, const char* text);
 // очистка 
 void clear();
+//очистка по координатам
+void DEL(uint8_t x, uint8_t y);
 //Стрелка в право
 void arrowRight(int x, int y, int len, uint16_t color);
 //Стрелка в лево
@@ -32,3 +34,6 @@ void HYDRAULICS(int level, uint16_t color_level, int HYD_t, uint16_t color_HYD_t
 
 //ТЕМПЕРАТУРА трансмисии, уровень топлива
 void onboard_monitor(int Fuel_Tank, uint16_t color_T, int Transmission, uint16_t color_TR);
+
+//Амплитуда
+void AMPLITUDA();
