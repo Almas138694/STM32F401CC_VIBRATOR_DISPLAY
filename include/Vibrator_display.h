@@ -13,27 +13,31 @@ void clear_text(int x, int y, const char* text);
 // очистка 
 void clear();
 //очистка по координатам
-void DEL(uint8_t x, uint8_t y);
+void DEL(uint16_t x, uint8_t y);
 //Стрелка в право
 void arrowRight(int x, int y, int len, uint16_t color);
 //Стрелка в лево
 void arrowLeft(int x, int y, int len, uint16_t color);
 //ввывод текста по координатам
 void drawText(int x, int y, const char* text, uint16_t color);
+//вкл 
+void power();
 ////<--|--> Розжим
-void clamping(uint16_t color, long Bar);
+void unclamp(uint16_t color, long Bar);
 
 //-->|<-- Зажим
-void drawClamp(uint16_t color, long Bar);
+void clamp(uint16_t color, long Bar);
 
-//ДВИГАТЕЛь
+void AMP ( uint8_t AMP_count, uint16_t color_AMP);
+
+//ДВИГАТЕЛь, ТЕМПЕРАТУРА ДВИГАТЕЛЯ
 void MOTOR(uint16_t RPM, uint16_t color_RPM, int8_t DVS_t, uint16_t color_DVS_t);
 
-//ГИДРАВЛИКА
-void HYDRAULICS(int level, uint16_t color_level, int HYD_t, uint16_t color_HYD_t);
+//ТОПЛИВА И УРОВЕНЬ ГИДРАВЛИКИ
+void HYDRAULICS_FUL_TANK(int Fuel_Tank, uint16_t color_T, int level, uint16_t color_level);
 
-//ТЕМПЕРАТУРА трансмисии, уровень топлива
-void onboard_monitor(int Fuel_Tank, uint16_t color_T, int Transmission, uint16_t color_TR);
+//ТЕМПЕРАТУРА ТРАНСМИССИ И ГИДРАВЛИКИ
+void onboard_monitor(int Transmission, uint16_t color_TR,  int HYD_t, uint16_t color_HYD_t);
 
-//Амплитуда
-void AMPLITUDA();
+//Вибрация
+void VIBR();

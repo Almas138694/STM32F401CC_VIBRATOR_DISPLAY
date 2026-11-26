@@ -14,7 +14,7 @@ Bounce2::Button buttons[BTN_COUNT];
 uint16_t DVS_RPM = 700;
  //инициализация кнопок  
 void init_BUT(){
-  pinMode(PIN_AMPL, INPUT_ANALOG);
+  pinMode(PIN_VIBR, INPUT_ANALOG);
   for(uint8_t i = 0; i < BTN_COUNT; i++){
   buttons[i].attach(BTN_PINS[i], INPUT_PULLUP);
   buttons[i].interval(10);
@@ -27,17 +27,21 @@ void up_BUT(){
       buttons[i].update();
   }
 }
+//ON/OFF POW
+bool btn_pow(){
+  return buttons[ON_OFF].pressed();
+}
 //Зажим разжим
-void CLAMPING_CLAMP(){
+void unclamp_CLAMP(){
 //Разжать
   if(buttons[CLAMP].pressed()){
     //clear();
-    clamping(ST77XX_GREEN, 20);
+    unclamp(ST77XX_GREEN, 20);
   }
   //Зажать
-  if(buttons[CLAMPING].pressed()){
+  if(buttons[but_unclamp].pressed()){
      //clear();
-     drawClamp(ST77XX_GREEN, 50);
+     clamp(ST77XX_GREEN, 50);
   }
 }
 //Обороты мотора
@@ -86,6 +90,6 @@ uint8_t AMPL_ON_OFF(){
   return ON_OFF;
 }
 
-uint16_t PIN_AMPL_COUNT(){
-  return map(analogRead(PIN_AMPL), 0, 1023, 0, 255); 
+uint16_t PIN_VIBR_COUNT(){
+  return map(analogRead(PIN_VIBR), 0, 1023, 0, 410); 
 }

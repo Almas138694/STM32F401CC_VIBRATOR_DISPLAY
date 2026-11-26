@@ -19,7 +19,7 @@ enum PIN_INDX : uint8_t {
   DVS_MINUS,
   ON_OFF,
   STERTER,
-  CLAMPING,
+  but_unclamp,
   CLAMP,
   VIBR_ON,
   BTN_COUNT  //конечное число
@@ -35,7 +35,7 @@ constexpr uint8_t PIN_ON_OFF = PA8;
 constexpr uint8_t PIN_STARTER = PA15;
 
 //РАЗЖИМ
-constexpr uint8_t PIN_CLAMPING = PB8;
+constexpr uint8_t PIN_unclamp = PB8;
 
 //ЗАЖИМ
 constexpr uint8_t PIN_CLAMP = PB4;
@@ -43,8 +43,12 @@ constexpr uint8_t PIN_CLAMP = PB4;
 //ВКЛ ВИБР
 constexpr uint8_t PIN_VIBR_ON = PB9;
 
+//Амплитуда в мм
+constexpr uint8_t AMPL_PLUS = PA1;
+constexpr uint8_t AMPL_MINUS = PB0;
+
 //АНАЛОГ АМПЛИТУДА
-constexpr uint8_t PIN_AMPL = PA0;
+constexpr uint8_t PIN_VIBR = PA0;
 
 //массив для пинов
 constexpr uint8_t BTN_PINS[BTN_COUNT] = {
@@ -52,7 +56,7 @@ constexpr uint8_t BTN_PINS[BTN_COUNT] = {
     PIN_DVS_MINUS,
     PIN_ON_OFF,
     PIN_STARTER, 
-    PIN_CLAMPING,
+    PIN_unclamp,
     PIN_CLAMP,
     PIN_VIBR_ON
 };
@@ -60,11 +64,13 @@ constexpr uint8_t BTN_PINS[BTN_COUNT] = {
 void init_BUT();
 //Обход кнопок
 void up_BUT();
+//вкл/выкл
+bool btn_pow();
 //Зажать разжать
-void CLAMPING_CLAMP();
+void unclamp_CLAMP();
 //обороты мотора
 uint16_t MOTOR_RPM_BUT();
 //вкл выкл амплитуда
 uint8_t AMPL_ON_OFF();
 //Потенциометр
-uint16_t PIN_AMPL_COUNT();
+uint16_t PIN_VIBR_COUNT();

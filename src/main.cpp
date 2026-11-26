@@ -28,16 +28,20 @@ void setup() {
 void loop() {
   //Обход кнопок
   up_BUT();
+  //POW
+  power( btn_pow());
  // Зажать разжать
-  CLAMPING_CLAMP();
-  //Амплитуда
-  AMPLITUDA();
+  unclamp_CLAMP();
+  //ВИБРАЦИЯ
+  VIBR();
    //МОТОР, Т мотор
   
   MOTOR(MOTOR_RPM_BUT(), ST77XX_GREEN, 50, ST77XX_GREEN);
   //ГИДРАВЛИКА
-  HYDRAULICS(50, ST77XX_GREEN, 20, ST77XX_GREEN);
+  HYDRAULICS_FUL_TANK(50, ST77XX_GREEN, 20, ST77XX_GREEN);
   
-  //ТОПЛИВА ТРАНСМИСИЯ
-  onboard_monitor(50, ST77XX_GREEN, 20, ST77XX_GREEN);
+  // ТРАНСМИСИЯ
+  onboard_monitor(20, ST77XX_GREEN,  20, ST77XX_GREEN);
+  
+  AMP ( 20, ST77XX_GREEN);
 }

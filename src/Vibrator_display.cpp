@@ -25,7 +25,7 @@ void display_init(){
 // //для стирания по месту по координатам
 //              // |КООРдинаты|длинна, ШИРИНА
 //     tft.fillRect(x = 80, y = 60-20, 70, 20, ST77XX_BLACK);
-void DEL(uint8_t x, uint8_t y){
+void DEL(uint16_t x, uint8_t y){
    tft.fillRect(x, y-20, 70, 20, ST77XX_BLACK);
 }
 void clear(){
@@ -64,11 +64,25 @@ void arrowLeft(int x, int y, int len, uint16_t color) {
                    x - len + head, y - wing,
                    x - len + head, y + wing, color);
 }
+//ВКЛ
+void power(bool pow){
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);
+  u8g2.setCursor(1, 90);
+  u8g2.print("POW ");
+  if(pow){ 
+    u8g2.println("ON ");
+  }
+  else{ u8g2.println("OFF");
+  }
+ //ЛИНИЯ
+  tft.fillRect(0, 94, tft.width(), 1, ST77XX_ORANGE);
+}
 //<--|--> Розжим
-void clamping(uint16_t color, long Bar){
-tft.fillRect(10, 10, 130, 55, ST77XX_BLACK);
-int cx = 70;      // центр (бывший x курсора)
-int cy = 30;       // y — центр стрелки (базовая линия текста была на 10, линии ставим на 16)
+void unclamp(uint16_t color, long Bar){
+tft.fillRect(10, 70, 130, 40, ST77XX_BLACK);
+int cx = 55;      // центр (бывший x курсора)
+int cy = 95;       // y — центр стрелки (базовая линия текста была на 10, линии ставим на 16)
 int gap = 8;       // зазор между баром и стрелками
 int len = 40;      // длина каждой стрелки
 
@@ -83,19 +97,19 @@ arrowRight(cx + gap, cy, len, color);
 
   u8g2.setFont(u8g2_font_10x20_mf); 
   u8g2.setForegroundColor(ST77XX_WHITE);
-  u8g2.setCursor(20, 60);
+  u8g2.setCursor(1, 135);
   u8g2.print("BAR = ");
 
   u8g2.setForegroundColor(color); 
-  u8g2.setCursor(80, 60);
-  u8g2.print(Bar);
+  
+  u8g2.println(Bar);
 }
 
 //-->|<-- Зажим
-void drawClamp(uint16_t color, long Bar){
-tft.fillRect(10, 10, 130, 55, ST77XX_BLACK);
-int cx = 70;      // центр (бывший x курсора)
-int cy = 30;       // y — центр стрелки (базовая линия текста была на 10, линии ставим на 16)
+void clamp(uint16_t color, long Bar){
+tft.fillRect(5, 70, 130, 40, ST77XX_BLACK);
+int cx = 55;      // центр (бывший x курсора)
+int cy = 95;       // y — центр стрелки (базовая линия текста была на 10, линии ставим на 16)
 int gap = 8;       // зазор между баром и стрелками
 int len = 40;      // длина каждой стрелки
 
@@ -108,102 +122,24 @@ arrowLeft(cx + gap + len, cy, len, color);   // справа, остриё у б
   
   u8g2.setFont(u8g2_font_10x20_mf); 
   u8g2.setForegroundColor(ST77XX_WHITE);       
-  u8g2.setCursor(20, 60);
+  u8g2.setCursor(1, 135);
   u8g2.print("BAR = ");
 
   u8g2.setForegroundColor(color); 
-  u8g2.setCursor(80, 60);
-  u8g2.print(Bar);
-}
-//ДВИГАТЕЛь
-void MOTOR(uint16_t RPM, uint16_t color_RPM, int8_t DVS_t, uint16_t color_DVS_t){
-  //линия 
-  tft.fillRect(0, 66, tft.width(), 1, ST77XX_ORANGE);
-  //обороты двигателя
-  u8g2.setFont(u8g2_font_10x20_mf); 
-  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(20, 90);
-  u8g2.print("MOTOR RPM ");
   
-   if(RPM < 1000 && RPM == 990){
-     DEL(35, 115);
-   }
-  u8g2.setForegroundColor(color_RPM);
-  u8g2.setCursor(35, 115);
-  u8g2.print(RPM);
-
-  //температура двигателя
-  u8g2.setFont(u8g2_font_10x20_mf); 
-  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(190, 90);
-  u8g2.print("DVS t");
-
-  u8g2.setForegroundColor(color_DVS_t);
-  u8g2.setCursor(220, 115);
-  u8g2.print(DVS_t);
-}
-//ГИДРАВЛИКА
-void HYDRAULICS(int level, uint16_t color_level, int HYD_t, uint16_t color_HYD_t){
-  //ЛИНИЯ 
-  tft.fillRect(0, 121, tft.width(), 1, ST77XX_ORANGE);
-
-  //РОВЕНЬ ГИДРАВЛИКИ
-  u8g2.setFont(u8g2_font_10x20_mf); 
-  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(20, 143);
-  u8g2.print("HYDR level %");
-
-  u8g2.setForegroundColor(color_level);
-  u8g2.setCursor(35, 170);
-  u8g2.print(level);
-
-  //Температура гидравлики
-  u8g2.setFont(u8g2_font_10x20_mf); 
-  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(190, 143);
-  u8g2.print("HYDR t ");
-
-  u8g2.setForegroundColor(color_HYD_t);
-  u8g2.setCursor(220, 170);
-  u8g2.print(HYD_t);
-}
-//ТЕМПЕРАТУРА трансмисии, уровень топлива
-void onboard_monitor(int Fuel_Tank, uint16_t color_T, int Transmission, uint16_t color_TR){
-  //ЛИНИЯ 
-  tft.fillRect(0, 176, tft.width(), 1, ST77XX_ORANGE);
-
-  //Уровень топлива
-  u8g2.setFont(u8g2_font_10x20_mf); 
-  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(20, 200);
-  u8g2.print("FUEL TANK %");
-
-  u8g2.setForegroundColor(color_T);
-  u8g2.setCursor(35, 227);
-  u8g2.print(Fuel_Tank);
-  
-  //температура трансмисии
-  u8g2.setFont(u8g2_font_10x20_mf); 
-  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(160, 200);
-  u8g2.print("TRANSMISSION t");
-
-  u8g2.setForegroundColor(color_TR);
-  u8g2.setCursor(220, 227);
-  u8g2.print(Transmission);
-
+  u8g2.println(Bar);
 }
 
-// амплитуда
-void AMPLITUDA(){
+// ВИБРАЦИЯ
+void VIBR(){
   static bool flag = false;
    u8g2.setFont(u8g2_font_10x20_mf); 
   u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(160, 20);
-  u8g2.print("Amplitude ");
+  u8g2.setCursor(225, 115);
+  u8g2.print("VIBR ");
   if(AMPL_ON_OFF()){
     if(flag){
-      DEL(250, 20);
+      DEL(275, 115);
       flag = false;
     }
     u8g2.printf("ON");
@@ -212,15 +148,109 @@ void AMPLITUDA(){
     flag = true;
   }
   //Вывод значений потенциометра
-  uint16_t amp = PIN_AMPL_COUNT();
+  uint16_t amp = PIN_VIBR_COUNT();
   static uint16_t flag_amp = 0xFFFF;
   u8g2.setFont(u8g2_font_10x20_mf); 
   u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(160, 60);
+  u8g2.setCursor(255, 140);
   if(amp == flag_amp){    
     return;
   }
-  DEL(160, 60);
-  u8g2.print(PIN_AMPL_COUNT());
+  DEL(255, 140);
+  u8g2.print(PIN_VIBR_COUNT());
   flag_amp = amp;
+}
+
+// АМПЛИТУДА
+void AMP ( uint8_t AMP_count, uint16_t color_AMP){
+  //линия 
+  tft.fillRect(0, 145, tft.width(), 1, ST77XX_ORANGE);
+  //Амплитуда
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(225, 165);
+  u8g2.print("AMPL MM");
+
+  u8g2.setForegroundColor(color_AMP);
+  u8g2.setCursor(255, 185);
+  u8g2.print(AMP_count);
+}
+//ДВИГАТЕЛь
+void MOTOR(uint16_t RPM, uint16_t color_RPM, int8_t DVS_t, uint16_t color_DVS_t){
+  //линия 
+  tft.fillRect(0, 145, tft.width(), 1, ST77XX_ORANGE);
+  //обороты двигателя
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(1, 165);
+  u8g2.print("MOTOR RPM ");
+  
+   if(RPM < 1000 && RPM == 990){
+     DEL(15, 185);
+   }
+  u8g2.setForegroundColor(color_RPM);
+  u8g2.setCursor(15, 185);
+  u8g2.print(RPM);
+
+  //температура двигателя
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(120, 165);
+  u8g2.print("DVS t");
+
+  u8g2.setForegroundColor(color_DVS_t);
+  u8g2.setCursor(130, 185);
+  u8g2.print(DVS_t);
+
+   //ЛИНИЯ ВЕРТИКАЛЬНАЯ
+  tft.drawFastVLine(180, 145, 50, ST77XX_ORANGE);
+   //ЛИНИЯ ГОРИЗОНТАЛЬНАЯ
+  tft.fillRect(0, 195, tft.width(), 1, ST77XX_ORANGE);
+}
+//Уровень гидравлики и топлива       
+void HYDRAULICS_FUL_TANK(int Fuel_Tank, uint16_t color_T, int level, uint16_t color_level){
+  //Уровень топлива
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(1, 215);
+  u8g2.print("TANK %");
+
+  u8g2.setForegroundColor(color_T);
+  u8g2.setCursor(11, 235);
+  u8g2.print(Fuel_Tank);
+
+  //УРОВЕНЬ ГИДРАВЛИКИ
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(85, 215);
+  u8g2.print("HYDR %");
+
+  u8g2.setForegroundColor(color_level);
+  u8g2.setCursor(95, 235);
+  u8g2.print(level);
+
+}
+//ТЕМПЕРАТУРА трансмисии, температура гидравлики
+                      //трансмиссия t
+void onboard_monitor( int Transmission, uint16_t color_TR,  int HYD_t, uint16_t color_HYD_t){
+
+   //Температура гидравлики
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(165, 215);
+  u8g2.print("HYDR t ");
+
+  u8g2.setForegroundColor(color_HYD_t);
+  u8g2.setCursor(175, 235);
+  u8g2.print(HYD_t);
+
+  //температура трансмисии
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(250, 215);
+  u8g2.print("TFT t");
+
+  u8g2.setForegroundColor(color_TR);
+  u8g2.setCursor(260, 235);
+  u8g2.print(Transmission);
 }
