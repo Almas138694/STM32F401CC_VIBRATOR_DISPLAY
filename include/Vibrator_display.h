@@ -21,7 +21,7 @@ void arrowLeft(int x, int y, int len, uint16_t color);
 //ввывод текста по координатам
 void drawText(int x, int y, const char* text, uint16_t color);
 //вкл 
-void power();
+void POW(bool flag);
 ////<--|--> Розжим
 void unclamp(uint16_t color, long Bar);
 

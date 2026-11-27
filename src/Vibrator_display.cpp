@@ -65,18 +65,19 @@ void arrowLeft(int x, int y, int len, uint16_t color) {
                    x - len + head, y + wing, color);
 }
 //ВКЛ
-void power(bool pow){
+void POW(bool flag){
   u8g2.setFont(u8g2_font_10x20_mf); 
   u8g2.setForegroundColor(ST77XX_WHITE);
-  u8g2.setCursor(1, 90);
+  u8g2.setCursor(1, 75);
   u8g2.print("POW ");
-  if(pow){ 
+  if(flag){ 
     u8g2.println("ON ");
   }
-  else{ u8g2.println("OFF");
+  else
+  { u8g2.println("OFF");
   }
  //ЛИНИЯ
-  tft.fillRect(0, 94, tft.width(), 1, ST77XX_ORANGE);
+  tft.fillRect(0, 80, tft.width(), 1, ST77XX_ORANGE);
 }
 //<--|--> Розжим
 void unclamp(uint16_t color, long Bar){

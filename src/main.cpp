@@ -29,7 +29,7 @@ void loop() {
   //Обход кнопок
   up_BUT();
   //POW
-  power( btn_pow());
+  POW(BUT_PRESSED());
  // Зажать разжать
   unclamp_CLAMP();
   //ВИБРАЦИЯ

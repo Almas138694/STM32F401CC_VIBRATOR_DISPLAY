@@ -22,6 +22,8 @@ enum PIN_INDX : uint8_t {
   but_unclamp,
   CLAMP,
   VIBR_ON,
+  AMPL_PLUS,
+  AMPL_MINUS,
   BTN_COUNT  //конечное число
 };
 //МОТОР ОБОРОТЫ
@@ -44,8 +46,8 @@ constexpr uint8_t PIN_CLAMP = PB4;
 constexpr uint8_t PIN_VIBR_ON = PB9;
 
 //Амплитуда в мм
-constexpr uint8_t AMPL_PLUS = PA1;
-constexpr uint8_t AMPL_MINUS = PB0;
+constexpr uint8_t PIN_AMPL_PLUS = PA1;
+constexpr uint8_t PIN_AMPL_MINUS = PB0;
 
 //АНАЛОГ АМПЛИТУДА
 constexpr uint8_t PIN_VIBR = PA0;
@@ -58,7 +60,9 @@ constexpr uint8_t BTN_PINS[BTN_COUNT] = {
     PIN_STARTER, 
     PIN_unclamp,
     PIN_CLAMP,
-    PIN_VIBR_ON
+    PIN_VIBR_ON,
+    PIN_AMPL_PLUS,
+    PIN_AMPL_MINUS
 };
 // инициализация кнопок
 void init_BUT();
@@ -68,6 +72,8 @@ void up_BUT();
 bool btn_pow();
 //Зажать разжать
 void unclamp_CLAMP();
+//Функция нажатия кнопки с антидребезгом
+bool BUT_PRESSED();
 //обороты мотора
 uint16_t MOTOR_RPM_BUT();
 //вкл выкл амплитуда

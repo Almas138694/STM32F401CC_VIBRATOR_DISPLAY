@@ -28,8 +28,12 @@ void up_BUT(){
   }
 }
 //ON/OFF POW
-bool btn_pow(){
-  return buttons[ON_OFF].pressed();
+bool BUT_PRESSED(){
+  static bool flag = false;
+  if (buttons[ON_OFF].pressed()) {
+    flag = !flag;
+  }  
+  return flag;
 }
 //Зажим разжим
 void unclamp_CLAMP(){
