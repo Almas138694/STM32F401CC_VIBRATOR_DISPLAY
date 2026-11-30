@@ -80,3 +80,5 @@ uint16_t MOTOR_RPM_BUT();
 uint8_t AMPL_ON_OFF();
 //Потенциометр
 uint16_t PIN_VIBR_COUNT();
+// флаг нажатие кнопки
+bool FlagBut(bool flag_but);

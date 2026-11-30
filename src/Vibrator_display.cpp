@@ -139,11 +139,11 @@ void VIBR(){
   u8g2.setCursor(225, 115);
   u8g2.print("VIBR ");
   if(AMPL_ON_OFF()){
-    if(flag){
-      DEL(275, 115);
-      flag = false;
-    }
-    u8g2.printf("ON");
+    // if(flag){
+    //   DEL(275, 115);
+    //   flag = false;
+    // }
+    u8g2.printf("ON ");
   }else{
     u8g2.printf("OFF");
     flag = true;
@@ -232,7 +232,6 @@ void HYDRAULICS_FUL_TANK(int Fuel_Tank, uint16_t color_T, int level, uint16_t co
 
 }
 //ТЕМПЕРАТУРА трансмисии, температура гидравлики
-                      //трансмиссия t
 void onboard_monitor( int Transmission, uint16_t color_TR,  int HYD_t, uint16_t color_HYD_t){
 
    //Температура гидравлики
@@ -254,4 +253,16 @@ void onboard_monitor( int Transmission, uint16_t color_TR,  int HYD_t, uint16_t 
   u8g2.setForegroundColor(color_TR);
   u8g2.setCursor(260, 235);
   u8g2.print(Transmission);
+}
+
+//обновление и показ дисплея
+void show_display(){
+  //POWER
+  POW(BUT_PRESSED());
+  //Количество топлива в баке и гидравлики
+  HYDRAULICS_FUL_TANK(50, ST77XX_GREEN, 20, ST77XX_GREEN);  
+//ТЕМПЕРАТУРА трансмисии, температура гидравлики
+  onboard_monitor(20, ST77XX_GREEN,  20, ST77XX_GREEN);
+  //Амплитуда в милиметрах
+  AMP ( 20, ST77XX_GREEN);
 }

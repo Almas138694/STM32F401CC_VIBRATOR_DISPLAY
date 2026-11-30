@@ -13,6 +13,8 @@ Bounce2::Button buttons[BTN_COUNT];
 //Переменная для оборотов двигателя
 uint16_t DVS_RPM = 700;
  //инициализация кнопок  
+ //флаг нажатие кнопки
+ bool flagButton = false;
 void init_BUT(){
   pinMode(PIN_VIBR, INPUT_ANALOG);
   for(uint8_t i = 0; i < BTN_COUNT; i++){
@@ -33,11 +35,15 @@ bool BUT_PRESSED(){
   if (buttons[ON_OFF].pressed()) {
     flag = !flag;
   }  
+  flagButton = false;
+  FlagBut(flagButton);
   return flag;
 }
 //Зажим разжим
 void unclamp_CLAMP(){
 //Разжать
+  flagButton = false;
+  FlagBut(flagButton);
   if(buttons[CLAMP].pressed()){
     //clear();
     unclamp(ST77XX_GREEN, 20);
@@ -50,6 +56,8 @@ void unclamp_CLAMP(){
 }
 //Обороты мотора
 uint16_t MOTOR_RPM_BUT(){
+  flagButton = false;
+  FlagBut(flagButton);
   static uint32_t lastRepeat = 0; // отчет от последнего события
   constexpr uint32_t REPEAT_MS = 150;  // время которое должно пройти
 if(buttons[DVS_PLUS].pressed()){
@@ -87,6 +95,8 @@ if(buttons[DVS_PLUS].pressed()){
 }
 
 uint8_t AMPL_ON_OFF(){
+  flagButton = false;
+  FlagBut(flagButton);
   static bool ON_OFF = false;
   if(buttons[VIBR_ON].pressed()){
     ON_OFF = !ON_OFF;
@@ -95,5 +105,13 @@ uint8_t AMPL_ON_OFF(){
 }
 
 uint16_t PIN_VIBR_COUNT(){
+  flagButton = false;
+  FlagBut(flagButton);
   return map(analogRead(PIN_VIBR), 0, 1023, 0, 410); 
+}
+
+bool FlagBut(bool flag_but)
+{
+  bool flagShoy = flag_but;
+    return flagShoy;
 }
