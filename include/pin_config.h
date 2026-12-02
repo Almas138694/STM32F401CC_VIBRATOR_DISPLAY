@@ -67,7 +67,7 @@ constexpr uint8_t BTN_PINS[BTN_COUNT] = {
 // инициализация кнопок
 void init_BUT();
 //Обход кнопок
-void up_BUT();
+bool up_BUT();
 //вкл/выкл
 bool btn_pow();
 //Зажать разжать
@@ -77,8 +77,6 @@ bool BUT_PRESSED();
 //обороты мотора
 uint16_t MOTOR_RPM_BUT();
 //вкл выкл амплитуда
-uint8_t AMPL_ON_OFF();
+bool VIBR_ON_OFF();
 //Потенциометр
 uint16_t PIN_VIBR_COUNT();
-// флаг нажатие кнопки
-bool FlagBut(bool flag_but);

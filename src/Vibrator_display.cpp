@@ -81,9 +81,9 @@ void POW(bool flag){
 }
 //<--|--> Розжим
 void unclamp(uint16_t color, long Bar){
-tft.fillRect(10, 70, 130, 40, ST77XX_BLACK);
+tft.fillRect(10, 93, 130, 40, ST77XX_BLACK);
 int cx = 55;      // центр (бывший x курсора)
-int cy = 95;       // y — центр стрелки (базовая линия текста была на 10, линии ставим на 16)
+int cy = 100;       // y — центр стрелки (базовая линия текста была на 10, линии ставим на 16)
 int gap = 8;       // зазор между баром и стрелками
 int len = 40;      // длина каждой стрелки
 
@@ -108,9 +108,9 @@ arrowRight(cx + gap, cy, len, color);
 
 //-->|<-- Зажим
 void clamp(uint16_t color, long Bar){
-tft.fillRect(5, 70, 130, 40, ST77XX_BLACK);
+tft.fillRect(5, 93, 130, 40, ST77XX_BLACK);
 int cx = 55;      // центр (бывший x курсора)
-int cy = 95;       // y — центр стрелки (базовая линия текста была на 10, линии ставим на 16)
+int cy = 100;       // y — центр стрелки (базовая линия текста была на 10, линии ставим на 16)
 int gap = 8;       // зазор между баром и стрелками
 int len = 40;      // длина каждой стрелки
 
@@ -130,33 +130,29 @@ arrowLeft(cx + gap + len, cy, len, color);   // справа, остриё у б
   
   u8g2.println(Bar);
 }
-
-// ВИБРАЦИЯ
-void VIBR(){
-  static bool flag = false;
+// ВКЛ ВЫКЛ вибр
+void state_Vibr(bool state){
    u8g2.setFont(u8g2_font_10x20_mf); 
   u8g2.setForegroundColor(ST77XX_WHITE);           // белый
   u8g2.setCursor(225, 115);
   u8g2.print("VIBR ");
-  if(AMPL_ON_OFF()){
-    // if(flag){
-    //   DEL(275, 115);
-    //   flag = false;
-    // }
+  if(state){
     u8g2.printf("ON ");
   }else{
     u8g2.printf("OFF");
-    flag = true;
   }
+}
+// ВИБРАЦИЯ
+void VIBR(){
   //Вывод значений потенциометра
   uint16_t amp = PIN_VIBR_COUNT();
   static uint16_t flag_amp = 0xFFFF;
-  u8g2.setFont(u8g2_font_10x20_mf); 
-  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(255, 140);
   if(amp == flag_amp){    
     return;
   }
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(255, 140);
   DEL(255, 140);
   u8g2.print(PIN_VIBR_COUNT());
   flag_amp = amp;
@@ -257,8 +253,14 @@ void onboard_monitor( int Transmission, uint16_t color_TR,  int HYD_t, uint16_t 
 
 //обновление и показ дисплея
 void show_display(){
-  //POWER
+   //POWER
   POW(BUT_PRESSED());
+ // Зажать разжать
+  unclamp_CLAMP();
+  //обороты мотора
+  MOTOR(MOTOR_RPM_BUT(), ST77XX_GREEN, 50, ST77XX_GREEN);
+  // вкл вибр
+  state_Vibr(VIBR_ON_OFF());
   //Количество топлива в баке и гидравлики
   HYDRAULICS_FUL_TANK(50, ST77XX_GREEN, 20, ST77XX_GREEN);  
 //ТЕМПЕРАТУРА трансмисии, температура гидравлики

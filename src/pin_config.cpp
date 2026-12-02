@@ -23,11 +23,17 @@ void init_BUT(){
   buttons[i].setPressedState(LOW);
   }
 }
+
 //проход по кнопкам для проверки нажатия
-void up_BUT(){
-  for(int i = 0; i < BTN_COUNT; i++){
-      buttons[i].update();
+  bool up_BUT(){
+  bool pressed = false;
+  for (uint8_t i = 0; i < BTN_COUNT; i++) {
+    buttons[i].update();
+    if (buttons[i].fell()) {
+      pressed = true;       // запоминаем, но цикл не прерываем
+    }
   }
+  return pressed;
 }
 //ON/OFF POW
 bool BUT_PRESSED(){
@@ -35,15 +41,11 @@ bool BUT_PRESSED(){
   if (buttons[ON_OFF].pressed()) {
     flag = !flag;
   }  
-  flagButton = false;
-  FlagBut(flagButton);
   return flag;
 }
 //Зажим разжим
 void unclamp_CLAMP(){
 //Разжать
-  flagButton = false;
-  FlagBut(flagButton);
   if(buttons[CLAMP].pressed()){
     //clear();
     unclamp(ST77XX_GREEN, 20);
@@ -56,62 +58,47 @@ void unclamp_CLAMP(){
 }
 //Обороты мотора
 uint16_t MOTOR_RPM_BUT(){
-  flagButton = false;
-  FlagBut(flagButton);
-  static uint32_t lastRepeat = 0; // отчет от последнего события
-  constexpr uint32_t REPEAT_MS = 150;  // время которое должно пройти
-if(buttons[DVS_PLUS].pressed()){
+  
+if(buttons[DVS_PLUS].isPressed()){
   DVS_RPM += 10;
 
     if(DVS_RPM > 2000){
       DVS_RPM = 2000;
     }
-  lastRepeat = millis();
-} else if(buttons[DVS_PLUS].isPressed() && millis() - lastRepeat > REPEAT_MS){ 
-    DVS_RPM += 10;
-
-    if(DVS_RPM > 2000){
-      DVS_RPM = 2000;
-    }
-    lastRepeat = millis();
   }
-  if(buttons[DVS_MINUS].pressed()){
+  if(buttons[DVS_MINUS].isPressed()){
     DVS_RPM = DVS_RPM - 10;
 
     if(DVS_RPM < 600){
       DVS_RPM = 600;
   } 
-  lastRepeat = millis();
-  }else if(buttons[DVS_MINUS].isPressed() && millis() - lastRepeat > REPEAT_MS){
-     DVS_RPM = DVS_RPM - 10;
-
-    if(DVS_RPM < 600){
-      DVS_RPM = 600;
-    }
-    lastRepeat = millis();
   }
-
   return DVS_RPM;
 }
 
-uint8_t AMPL_ON_OFF(){
-  flagButton = false;
-  FlagBut(flagButton);
-  static bool ON_OFF = false;
-  if(buttons[VIBR_ON].pressed()){
-    ON_OFF = !ON_OFF;
+bool VIBR_ON_OFF(){
+  static bool flag = false;
+  if (buttons[VIBR_ON].pressed()) {
+    flag = !flag;
+  }  
+  return flag;
+}
+
+uint16_t PIN_VIBR_COUNT(){ 
+  static uint32_t ema = 0;
+  static unsigned long tim = 0;
+  static bool first = true;
+
+  if (millis() - tim >= 50) {
+    tim = millis();
+    uint16_t raw = analogRead(PIN_VIBR);
+    if (first) {
+      ema = raw;
+      first = false;
+    } else {
+      ema = ema + ((int32_t)raw - (int32_t)ema) / 4;
+    }
   }
-  return ON_OFF;
-}
 
-uint16_t PIN_VIBR_COUNT(){
-  flagButton = false;
-  FlagBut(flagButton);
-  return map(analogRead(PIN_VIBR), 0, 1023, 0, 410); 
-}
-
-bool FlagBut(bool flag_but)
-{
-  bool flagShoy = flag_but;
-    return flagShoy;
+  return map((uint16_t)ema, 0, 1023, 0, 410);
 }

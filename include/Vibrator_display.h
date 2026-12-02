@@ -41,6 +41,8 @@ void onboard_monitor(int Transmission, uint16_t color_TR,  int HYD_t, uint16_t c
 
 //Вибрация
 void VIBR();
+//Показ вибр
+bool VIBR_need_update(uint16_t amp, uint16_t new_amp);
 
 //Обновление и показ дисплея
 void show_display();

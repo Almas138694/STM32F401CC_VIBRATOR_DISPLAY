@@ -10,7 +10,8 @@
 #include <Bounce2.h>
 // STM32 core: SPIClass(mosi, miso, sclk)
 // SPI2 на Black Pill: MOSI=PB15, MISO=PB14, SCK=PB13
-bool chow = false;
+uint16_t amp = 0;
+bool show_disp = true;
 unsigned long tim = 0;
 void setup() {
   //инициализация дисплея
@@ -25,23 +26,11 @@ void setup() {
   clear_text(30, 100, "LLC NOVOROSTEKHFLOAT");
 }
 
-void loop() {
-  
-  //Обход кнопок
-  up_BUT();
-  
-  //POW
-  BUT_PRESSED();
-  
- // Зажать разжать
-  unclamp_CLAMP();
-  //ВИБРАЦИЯ
+void loop() {  
   VIBR();
-  //обороты мотора
-  MOTOR(MOTOR_RPM_BUT(), ST77XX_GREEN, 50, ST77XX_GREEN);
-//обновление ин
- if((millis() - tim) > 1000){
-  tim = millis();
+//обновление дисплея
+ if( up_BUT() || show_disp){
   show_display();
+  show_disp = false;
  }
 }
