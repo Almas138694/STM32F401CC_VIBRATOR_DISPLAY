@@ -19,7 +19,7 @@ void init_BUT(){
   pinMode(PIN_VIBR, INPUT_ANALOG);
   for(uint8_t i = 0; i < BTN_COUNT; i++){
   buttons[i].attach(BTN_PINS[i], INPUT_PULLUP);
-  buttons[i].interval(5);
+  buttons[i].interval(20);
   buttons[i].setPressedState(LOW);
   }
 }
@@ -84,18 +84,29 @@ void unclamp_CLAMP(){
 }
 //Обороты мотора
 void MOTOR_RPM_BUT(){
+  static unsigned long tim_but = 0;
+   static unsigned long tim_but_spid = 0;
    static bool onse = false;
+   uint8_t button_state = buttons[DVS_PLUS].read();
   if(!onse){
     MOTOR(DVS_RPM, ST77XX_WHITE);
     onse = true;
   }
-if(buttons[DVS_PLUS].isPressed()){
-  DVS_RPM += 10;
 
+  if(millis() - tim_but > 500 && buttons[DVS_PLUS].isPressed()){
+    DVS_RPM += 10;
+    
+    if(millis() - tim_but_spid > 1000){
+        DVS_RPM += 10;
+    }
     if(DVS_RPM > 2000){
       DVS_RPM = 2000;
     }
      MOTOR(DVS_RPM, ST77XX_WHITE);
+      tim_but = millis();
+  }
+  if(button_state){
+    tim_but_spid = millis();
   }
   if(buttons[DVS_MINUS].isPressed()){
     DVS_RPM = DVS_RPM - 10;
