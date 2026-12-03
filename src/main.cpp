@@ -27,10 +27,16 @@ void setup() {
 }
 
 void loop() {  
+  up_BUT();
+  BUT_POW();
+  starter();
+  unclamp_CLAMP();
+  MOTOR_RPM_BUT();
+  MOTOR_RPM_BUT();
+  VIBR_ON_OFF();
   VIBR();
-//обновление дисплея
- if( up_BUT() || show_disp){
-  show_display();
-  show_disp = false;
- }
+  AMPL();
+  if(millis() - tim >= 1000){
+    show_display();
+  }
 }

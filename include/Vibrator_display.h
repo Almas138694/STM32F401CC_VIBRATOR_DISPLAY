@@ -21,28 +21,29 @@ void arrowLeft(int x, int y, int len, uint16_t color);
 //ввывод текста по координатам
 void drawText(int x, int y, const char* text, uint16_t color);
 //вкл 
-void POW(bool flag);
+void POW_Show(bool flag);
+//Стартер
+void STARTER_show(bool flag);
 ////<--|--> Розжим
 void unclamp(uint16_t color, long Bar);
 
 //-->|<-- Зажим
 void clamp(uint16_t color, long Bar);
 
-void AMP ( uint8_t AMP_count, uint16_t color_AMP);
+// Показ амплитуды
+void AMP_Show ( int8_t AMP_count, uint16_t color_AMP);
 
 //ДВИГАТЕЛь, ТЕМПЕРАТУРА ДВИГАТЕЛЯ
-void MOTOR(uint16_t RPM, uint16_t color_RPM, int8_t DVS_t, uint16_t color_DVS_t);
+void MOTOR(uint16_t RPM, uint16_t color_RPM);
 
 //ТОПЛИВА И УРОВЕНЬ ГИДРАВЛИКИ
 void HYDRAULICS_FUL_TANK(int Fuel_Tank, uint16_t color_T, int level, uint16_t color_level);
 
 //ТЕМПЕРАТУРА ТРАНСМИССИ И ГИДРАВЛИКИ
-void onboard_monitor(int Transmission, uint16_t color_TR,  int HYD_t, uint16_t color_HYD_t);
-
+void onboard_monitor(int Transmission, uint16_t color_TR,  int HYD_t, uint16_t color_HYD_t, int8_t DVS_t, uint16_t color_DVS_t);
+//вкл выкл вибр
+void state_Vibr(bool state);
 //Вибрация
 void VIBR();
-//Показ вибр
-bool VIBR_need_update(uint16_t amp, uint16_t new_amp);
-
 //Обновление и показ дисплея
 void show_display();

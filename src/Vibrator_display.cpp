@@ -65,7 +65,7 @@ void arrowLeft(int x, int y, int len, uint16_t color) {
                    x - len + head, y + wing, color);
 }
 //ВКЛ
-void POW(bool flag){
+void POW_Show(bool flag){
   u8g2.setFont(u8g2_font_10x20_mf); 
   u8g2.setForegroundColor(ST77XX_WHITE);
   u8g2.setCursor(1, 75);
@@ -78,6 +78,21 @@ void POW(bool flag){
   }
  //ЛИНИЯ
   tft.fillRect(0, 80, tft.width(), 1, ST77XX_ORANGE);
+}
+//Стартер
+void STARTER_show(bool flag)
+{
+   u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);
+  u8g2.setCursor(150, 75);
+  u8g2.print("Starter ");
+  if(flag){ 
+    u8g2.println("ON ");
+  }
+  else
+  {
+     u8g2.println("OFF");
+  }
 }
 //<--|--> Розжим
 void unclamp(uint16_t color, long Bar){
@@ -159,7 +174,7 @@ void VIBR(){
 }
 
 // АМПЛИТУДА
-void AMP ( uint8_t AMP_count, uint16_t color_AMP){
+void AMP_Show ( int8_t AMP_count, uint16_t color_AMP){
   //линия 
   tft.fillRect(0, 145, tft.width(), 1, ST77XX_ORANGE);
   //Амплитуда
@@ -170,10 +185,11 @@ void AMP ( uint8_t AMP_count, uint16_t color_AMP){
 
   u8g2.setForegroundColor(color_AMP);
   u8g2.setCursor(255, 185);
-  u8g2.print(AMP_count);
+  u8g2.print( AMP_count );
+  u8g2.println(" ");
 }
 //ДВИГАТЕЛь
-void MOTOR(uint16_t RPM, uint16_t color_RPM, int8_t DVS_t, uint16_t color_DVS_t){
+void MOTOR(uint16_t RPM, uint16_t color_RPM){
   //линия 
   tft.fillRect(0, 145, tft.width(), 1, ST77XX_ORANGE);
   //обороты двигателя
@@ -188,21 +204,6 @@ void MOTOR(uint16_t RPM, uint16_t color_RPM, int8_t DVS_t, uint16_t color_DVS_t)
   u8g2.setForegroundColor(color_RPM);
   u8g2.setCursor(15, 185);
   u8g2.print(RPM);
-
-  //температура двигателя
-  u8g2.setFont(u8g2_font_10x20_mf); 
-  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(120, 165);
-  u8g2.print("DVS t");
-
-  u8g2.setForegroundColor(color_DVS_t);
-  u8g2.setCursor(130, 185);
-  u8g2.print(DVS_t);
-
-   //ЛИНИЯ ВЕРТИКАЛЬНАЯ
-  tft.drawFastVLine(180, 145, 50, ST77XX_ORANGE);
-   //ЛИНИЯ ГОРИЗОНТАЛЬНАЯ
-  tft.fillRect(0, 195, tft.width(), 1, ST77XX_ORANGE);
 }
 //Уровень гидравлики и топлива       
 void HYDRAULICS_FUL_TANK(int Fuel_Tank, uint16_t color_T, int level, uint16_t color_level){
@@ -227,8 +228,8 @@ void HYDRAULICS_FUL_TANK(int Fuel_Tank, uint16_t color_T, int level, uint16_t co
   u8g2.print(level);
 
 }
-//ТЕМПЕРАТУРА трансмисии, температура гидравлики
-void onboard_monitor( int Transmission, uint16_t color_TR,  int HYD_t, uint16_t color_HYD_t){
+//ТЕМПЕРАТУРА трансмисии, температура гидравлики, температура двс
+void onboard_monitor( int Transmission, uint16_t color_TR,  int HYD_t, uint16_t color_HYD_t, int8_t DVS_t, uint16_t color_DVS_t){
 
    //Температура гидравлики
   u8g2.setFont(u8g2_font_10x20_mf); 
@@ -249,22 +250,27 @@ void onboard_monitor( int Transmission, uint16_t color_TR,  int HYD_t, uint16_t 
   u8g2.setForegroundColor(color_TR);
   u8g2.setCursor(260, 235);
   u8g2.print(Transmission);
+
+  //температура двигателя
+  u8g2.setFont(u8g2_font_10x20_mf); 
+  u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+  u8g2.setCursor(120, 165);
+  u8g2.print("DVS t");
+
+  u8g2.setForegroundColor(color_DVS_t);
+  u8g2.setCursor(130, 185);
+  u8g2.print(DVS_t);
+
+   //ЛИНИЯ ВЕРТИКАЛЬНАЯ
+  tft.drawFastVLine(180, 145, 50, ST77XX_ORANGE);
+   //ЛИНИЯ ГОРИЗОНТАЛЬНАЯ
+  tft.fillRect(0, 195, tft.width(), 1, ST77XX_ORANGE);
 }
 
 //обновление и показ дисплея
 void show_display(){
-   //POWER
-  POW(BUT_PRESSED());
- // Зажать разжать
-  unclamp_CLAMP();
-  //обороты мотора
-  MOTOR(MOTOR_RPM_BUT(), ST77XX_GREEN, 50, ST77XX_GREEN);
-  // вкл вибр
-  state_Vibr(VIBR_ON_OFF());
   //Количество топлива в баке и гидравлики
   HYDRAULICS_FUL_TANK(50, ST77XX_GREEN, 20, ST77XX_GREEN);  
 //ТЕМПЕРАТУРА трансмисии, температура гидравлики
-  onboard_monitor(20, ST77XX_GREEN,  20, ST77XX_GREEN);
-  //Амплитуда в милиметрах
-  AMP ( 20, ST77XX_GREEN);
+  onboard_monitor(20, ST77XX_GREEN,  20, ST77XX_GREEN, 30, ST77XX_GREEN);
 }

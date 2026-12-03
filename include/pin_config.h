@@ -18,7 +18,7 @@ enum PIN_INDX : uint8_t {
   DVS_PLUS,
   DVS_MINUS,
   ON_OFF,
-  STERTER,
+  STARTER,
   but_unclamp,
   CLAMP,
   VIBR_ON,
@@ -67,16 +67,18 @@ constexpr uint8_t BTN_PINS[BTN_COUNT] = {
 // инициализация кнопок
 void init_BUT();
 //Обход кнопок
-bool up_BUT();
-//вкл/выкл
-bool btn_pow();
+void up_BUT();
+//POWER
+void BUT_POW();
+//STARTER
+void starter();
 //Зажать разжать
 void unclamp_CLAMP();
-//Функция нажатия кнопки с антидребезгом
-bool BUT_PRESSED();
 //обороты мотора
-uint16_t MOTOR_RPM_BUT();
+void MOTOR_RPM_BUT();
 //вкл выкл амплитуда
-bool VIBR_ON_OFF();
+void VIBR_ON_OFF();
+//Амплетуда
+void AMPL();
 //Потенциометр
 uint16_t PIN_VIBR_COUNT();

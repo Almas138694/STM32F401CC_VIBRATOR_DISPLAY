@@ -19,71 +19,130 @@ void init_BUT(){
   pinMode(PIN_VIBR, INPUT_ANALOG);
   for(uint8_t i = 0; i < BTN_COUNT; i++){
   buttons[i].attach(BTN_PINS[i], INPUT_PULLUP);
-  buttons[i].interval(10);
+  buttons[i].interval(5);
   buttons[i].setPressedState(LOW);
   }
 }
 
 //проход по кнопкам для проверки нажатия
-  bool up_BUT(){
+  void up_BUT(){
   bool pressed = false;
   for (uint8_t i = 0; i < BTN_COUNT; i++) {
     buttons[i].update();
-    if (buttons[i].fell()) {
-      pressed = true;       // запоминаем, но цикл не прерываем
-    }
   }
-  return pressed;
 }
 //ON/OFF POW
-bool BUT_PRESSED(){
+void BUT_POW(){
+  static bool onse = false;
+  if(!onse){
+    POW_Show(onse);
+    onse = true;
+  }
   static bool flag = false;
-  if (buttons[ON_OFF].pressed()) {
+  if (buttons[ON_OFF].fell()) {
     flag = !flag;
+    POW_Show(flag);
   }  
-  return flag;
 }
-//Зажим разжим
+//Стартер
+void starter()
+{
+  static bool flag = false;
+   static bool onse = false;
+  if(!onse){
+     STARTER_show(onse);
+    onse = true;
+  }
+  if(buttons[STARTER].isPressed()){
+     flag = true;
+     STARTER_show(flag);
+  }
+  else {
+    flag = false;
+     STARTER_show(flag);
+  }
+}
+// Зажим разжим
 void unclamp_CLAMP(){
+  static bool onse = false;
+  if(!onse){
+    unclamp(ST77XX_GREEN, 20);
+    clamp(ST77XX_GREEN, 50);
+    onse = true;
+  }
 //Разжать
-  if(buttons[CLAMP].pressed()){
+  if(buttons[CLAMP].fell()){
     //clear();
     unclamp(ST77XX_GREEN, 20);
   }
   //Зажать
-  if(buttons[but_unclamp].pressed()){
+  if(buttons[but_unclamp].fell()){
      //clear();
      clamp(ST77XX_GREEN, 50);
   }
+
 }
 //Обороты мотора
-uint16_t MOTOR_RPM_BUT(){
-  
+void MOTOR_RPM_BUT(){
+   static bool onse = false;
+  if(!onse){
+    MOTOR(DVS_RPM, ST77XX_WHITE);
+    onse = true;
+  }
 if(buttons[DVS_PLUS].isPressed()){
   DVS_RPM += 10;
 
     if(DVS_RPM > 2000){
       DVS_RPM = 2000;
     }
+     MOTOR(DVS_RPM, ST77XX_WHITE);
   }
   if(buttons[DVS_MINUS].isPressed()){
     DVS_RPM = DVS_RPM - 10;
 
     if(DVS_RPM < 600){
       DVS_RPM = 600;
-  } 
+    } 
+     MOTOR(DVS_RPM, ST77XX_WHITE);
   }
-  return DVS_RPM;
 }
-
-bool VIBR_ON_OFF(){
+ //вкл выкл вибр
+void VIBR_ON_OFF(){
+  static bool onse = false;
+  if(!onse){
+    state_Vibr(onse);
+    onse = true;
+  }
   static bool flag = false;
-  if (buttons[VIBR_ON].pressed()) {
+  if (buttons[VIBR_ON].fell()) {
     flag = !flag;
-  }  
-  return flag;
+    state_Vibr(flag);
+  }    
 }
-
+// АМПЛИТУДА
+void AMPL(){
+  static int8_t gap = 0;
+  static bool onse = false;
+  uint16_t color = ST77XX_GREEN;
+  if(!onse){
+    AMP_Show(0, color);
+    onse = true;
+  }
+  if(buttons[AMPL_PLUS].fell()){
+    gap++;
+    if(gap > 20){
+      gap = 20;
+    }
+    AMP_Show(gap, color);
+  }
+  if(buttons[AMPL_MINUS].fell()){
+    gap--;
+    if(gap < 0){
+      gap = 0;
+    }
+    AMP_Show(gap, color);
+  }
+}
 uint16_t PIN_VIBR_COUNT(){ 
   static uint32_t ema = 0;
   static unsigned long tim = 0;
