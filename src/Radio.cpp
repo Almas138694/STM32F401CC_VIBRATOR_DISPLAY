@@ -28,8 +28,16 @@ void radio_init(){
   radio.setDataRate(RF24_1MBPS);
   radio.setPALevel(RF24_PA_MIN);
   radio.openWritingPipe(pipe);
+ 
+// Открываем трубу на приём (для обоих)
+  radio.openReadingPipe(0, pipe);
+  // И трубу на передачу (тоже одинаковую)
+  radio.openWritingPipe(pipe);
   radio.startListening();
+}
 
-  Serial.println("Transmitter OK");
+void RX_line()
+{
+  
 
 }
