@@ -36,12 +36,14 @@ void BUT_POW(){
   static bool onse = false;
   if(!onse){
     POW_Show(onse);
+    r.powerOn = onse;
     onse = true;
   }
   static bool flag = false;
   if (buttons[ON_OFF].fell()) {
     flag = !flag;
     POW_Show(flag);
+    r.powerOn = flag;
   }  
 }
 //Стартер
@@ -51,15 +53,18 @@ void starter()
    static bool onse = false;
   if(!onse){
      STARTER_show(onse);
+     r.starter = onse;
     onse = true;
   }
   if(buttons[STARTER].isPressed()){
      flag = true;
      STARTER_show(flag);
+     r.starter = flag;
   }
   else {
     flag = false;
      STARTER_show(flag);
+      r.starter = flag;
   }
 }
 // Зажим разжим
@@ -68,17 +73,20 @@ void unclamp_CLAMP(){
   if(!onse){
     unclamp(ST77XX_GREEN, 20);
     clamp(ST77XX_GREEN, 50);
+    r.clampState = 0;
     onse = true;
   }
 //Разжать
   if(buttons[CLAMP].fell()){
     //clear();
     unclamp(ST77XX_GREEN, 20);
+    r.clampState = 1;
   }
   //Зажать
   if(buttons[but_unclamp].fell()){
      //clear();
      clamp(ST77XX_GREEN, 50);
+     r.clampState = 2;
   }
 
 }
@@ -90,6 +98,7 @@ void MOTOR_RPM_BUT(){
    uint8_t button_state = buttons[DVS_PLUS].read();
   if(!onse){
     MOTOR(DVS_RPM, ST77XX_WHITE);
+    r.rpm = 0;
     onse = true;
   }
 
@@ -116,6 +125,7 @@ void MOTOR_RPM_BUT(){
     } 
      MOTOR(DVS_RPM, ST77XX_WHITE);
   }
+  r.rpm = DVS_RPM;
 }
  //вкл выкл вибр
 void VIBR_ON_OFF(){
@@ -128,7 +138,8 @@ void VIBR_ON_OFF(){
   if (buttons[VIBR_ON].fell()) {
     flag = !flag;
     state_Vibr(flag);
-  }    
+  }
+  r.vibrOn = flag;   
 }
 // АМПЛИТУДА
 void AMPL(){
@@ -153,6 +164,7 @@ void AMPL(){
     }
     AMP_Show(gap, color);
   }
+  r.amplitude = gap;
 }
 uint16_t PIN_VIBR_COUNT(){ 
   static uint32_t ema = 0;

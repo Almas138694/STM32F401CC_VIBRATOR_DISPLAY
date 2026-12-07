@@ -6,6 +6,7 @@
 #include "Vibrator_display.h"
 #include <SPI.h>
 #include <RF24.h>
+#include <Radio.h>
 
 Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_RST);
 U8G2_FOR_ADAFRUIT_GFX u8g2;   // "надстройка" с кириллическими шрифтами
@@ -161,6 +162,7 @@ void state_Vibr(bool state){
 void VIBR(){
   //Вывод значений потенциометра
   uint16_t amp = PIN_VIBR_COUNT();
+  r.pinVibr = amp;
   static uint16_t flag_amp = 0xFFFF;
   if(amp == flag_amp){    
     return;

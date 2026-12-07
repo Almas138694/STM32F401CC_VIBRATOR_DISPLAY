@@ -15,14 +15,14 @@ struct Radio
   uint8_t seq;         // счётчик пакетов (для контроля доставки)
   uint8_t powerOn;     // 0/1 — питание
   uint8_t starter;     // 0/1 — стартер
-  uint8_t clampState;  // 0 = разжат, 1 = зажат
+  uint8_t clampState;  // 0 = выкл, 1 = разжать 2 = зажат
   uint8_t vibrOn;      // 0/1 — вибратор
   uint8_t amplitude;   // 0..20
   uint16_t rpm;        // 600..2000
   uint16_t pinVibr;    // значение PIN_VIBR_COUNT()
   uint8_t crc;         // простая контрольная сумма
 };
-
+Radio r;
 //TX (Transmit) — линия передачи (устройство «говорит»).
 //RX (Receive) — линия приёма (устройство «слушает»).
 
