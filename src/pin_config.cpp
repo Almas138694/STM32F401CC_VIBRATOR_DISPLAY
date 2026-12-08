@@ -181,6 +181,7 @@ uint16_t PIN_VIBR_COUNT(){
       ema = ema + ((int32_t)raw - (int32_t)ema) / 4;
     }
   }
-
+  
   return map((uint16_t)ema, 0, 1023, 0, 410);
 }
+
