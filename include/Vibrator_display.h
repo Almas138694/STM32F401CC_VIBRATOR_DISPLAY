@@ -47,3 +47,5 @@ void state_Vibr(bool state);
 void VIBR();
 //Обновление и показ дисплея
 void show_display();
+//TX передача вывод сообщения
+void TX_mes_inf(uint8_t answer);

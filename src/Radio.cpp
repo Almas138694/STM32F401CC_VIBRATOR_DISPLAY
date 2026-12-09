@@ -25,47 +25,60 @@ void radio_init(){
   Serial.println(radio.isChipConnected() ? "YES" : "NO");
 
   // radio.setChannel(0x6f);
+  radio.setAutoAck(true);     // без ACK — write не блокируется
+  radio.setRetries(0,0);
   radio.setDataRate(RF24_1MBPS);
   radio.setPALevel(RF24_PA_MIN);
   radio.openWritingPipe(pipe);
  
 // Открываем трубу на приём (для обоих)
-  radio.openReadingPipe(0, pipe);
+  //radio.openReadingPipe(1, pipe);
   // И трубу на передачу (тоже одинаковую)
   radio.openWritingPipe(pipe);
   radio.startListening();
 }
 
-uint8_t calc_crc(const Radio& p) {
-  uint8_t crc = 0;
-  const uint8_t* bytes = reinterpret_cast<const uint8_t*>(&p);
-  for (uint8_t i = 0; i < sizeof(Radio) - 1; i++) {  // поле crc не считаем
-    crc ^= bytes[i];
-  }
-  return crc;
-}
+// uint8_t calc_crc(const Radio& p) {
+//   uint8_t crc = 0;
+//   const uint8_t* bytes = reinterpret_cast<const uint8_t*>(&p);
+//   for (uint8_t i = 0; i < sizeof(Radio) - 1; i++) {  // поле crc не считаем
+//     crc ^= bytes[i];
+//   }
+//   return crc;
+// }
 void RX_line()
 {
  
 }
-
+//передача массива
+void TX_messeng(){
+  radio.stopListening();
+  bool ok = radio.write(&BTN_PINS, sizeof(BTN_PINS));
+  if(ok){
+    TX_mes_inf(0);
+  }
+  else{
+    TX_mes_inf(1);
+  }
+  radio.startListening();
+}
 // Отправка только при изменении
-bool TX_struct(Radio& p) {
-  static Radio last = {0};
-  static bool first = true;
+// bool TX_struct(Radio& p) {
+//   static Radio last = {0};
+//   static bool first = true;
 
-  if (!first && memcmp(&p, &last, sizeof(Radio)) == 0) return true;
+//   if (!first && memcmp(&p, &last, sizeof(Radio)) == 0) return true;
 
-  p.seq++;
-  p.crc = calc_crc(p);                  // вписали crc перед отправкой
+//   p.seq++;
+//   p.crc = calc_crc(p);                  // вписали crc перед отправкой
 
-  bool ok = radio.write(&p, sizeof(p)); // передатчику startListening не нужен
+//   bool ok = radio.write(&p, sizeof(p)); // передатчику startListening не нужен
 
-  if (ok) { last = p; first = false; }
-  return ok;
-}
+//   if (ok) { last = p; first = false; }
+//   return ok;
+// }
 
-void TX_strukt(Radio &r, uint8_t)
-{
+// void TX_strukt(Radio &r, uint8_t)
+// {
 
-}
+// }

@@ -15,7 +15,9 @@ void radio_init();
 
 //прием
 void RX_line();
-//передача
-bool TX_struct(Radio& p);
-// контрольная сумма
-uint8_t calc_crc(const Radio& p);
+// //передача
+// bool TX_struct(Radio& p);
+// // контрольная сумма
+// uint8_t calc_crc(const Radio& p);
+// Отправка массива
+void TX_messeng();

@@ -36,6 +36,7 @@ void loop() {
   VIBR_ON_OFF();
   VIBR();
   AMPL();
+  TX_messeng();
   if(millis() - tim >= 1000){
     show_display();
   }

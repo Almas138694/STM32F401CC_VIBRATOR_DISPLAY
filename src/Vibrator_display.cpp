@@ -162,7 +162,6 @@ void state_Vibr(bool state){
 void VIBR(){
   //Вывод значений потенциометра
   uint16_t amp = PIN_VIBR_COUNT();
-  r.pinVibr = amp;
   static uint16_t flag_amp = 0xFFFF;
   if(amp == flag_amp){    
     return;
@@ -275,4 +274,20 @@ void show_display(){
   HYDRAULICS_FUL_TANK(50, ST77XX_GREEN, 20, ST77XX_GREEN);  
 //ТЕМПЕРАТУРА трансмисии, температура гидравлики
   onboard_monitor(20, ST77XX_GREEN,  20, ST77XX_GREEN, 30, ST77XX_GREEN);
+}
+
+void TX_mes_inf(uint8_t answer)
+{
+  if(answer == 0){
+    u8g2.setFont(u8g2_font_10x20_mf); 
+    u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+    u8g2.setCursor(1, 20);
+    u8g2.print("TX OK ");
+  }
+  else if(answer == 1){
+    u8g2.setFont(u8g2_font_10x20_mf); 
+    u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+    u8g2.setCursor(1, 20);
+    u8g2.print("TX NOT");
+  }
 }
