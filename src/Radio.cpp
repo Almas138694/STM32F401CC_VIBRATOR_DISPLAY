@@ -36,8 +36,36 @@ void radio_init(){
   radio.startListening();
 }
 
+uint8_t calc_crc(const Radio& p) {
+  uint8_t crc = 0;
+  const uint8_t* bytes = reinterpret_cast<const uint8_t*>(&p);
+  for (uint8_t i = 0; i < sizeof(Radio) - 1; i++) {  // поле crc не считаем
+    crc ^= bytes[i];
+  }
+  return crc;
+}
 void RX_line()
 {
-  
+ 
+}
+
+// Отправка только при изменении
+bool TX_struct(Radio& p) {
+  static Radio last = {0};
+  static bool first = true;
+
+  if (!first && memcmp(&p, &last, sizeof(Radio)) == 0) return true;
+
+  p.seq++;
+  p.crc = calc_crc(p);                  // вписали crc перед отправкой
+
+  bool ok = radio.write(&p, sizeof(p)); // передатчику startListening не нужен
+
+  if (ok) { last = p; first = false; }
+  return ok;
+}
+
+void TX_strukt(Radio &r, uint8_t)
+{
 
 }
