@@ -25,7 +25,7 @@ void POW_Show(bool flag);
 //Стартер
 void STARTER_show(bool flag);
 ////<--|--> Розжим
-void unclamp(uint16_t color, long Bar);
+void unclench(uint16_t color, long Bar);
 
 //-->|<-- Зажим
 void clamp(uint16_t color, long Bar);

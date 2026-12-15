@@ -9,14 +9,6 @@
 //#include "Radio.h"
 #include <Bounce2.h>
 
-struct pin_config
-{
-  uint8_t power = 0;
-  uint8_t starter = 0;
-  uint16_t rpm_dvs = 0;
-};
-
-
 Bounce2::Button buttons[BTN_COUNT];
 //Переменная для оборотов двигателя
 uint16_t DVS_RPM = 700;
@@ -51,6 +43,7 @@ void BUT_POW(){
     flag = !flag;
     POW_Show(flag);
   }  
+  p.power = flag;
 }
 //Стартер
 void starter()
@@ -69,26 +62,41 @@ void starter()
     flag = false;
      STARTER_show(flag);
   }
+  p.starter = flag;
 }
 // Зажим разжим
-void unclamp_CLAMP(){
+void unclench_CLAMP(){
   static bool onse = false;
-  if(!onse){
-    unclamp(ST77XX_GREEN, 20);
-    clamp(ST77XX_GREEN, 50);
+  uint16_t color[] = {ST77XX_RED, ST77XX_GREEN};
+  static uint8_t i = 0;
+  if(!onse){    
+    clamp(ST77XX_GREEN, 20);
     onse = true;
   }
 //Разжать
-  if(buttons[CLAMP].fell()){
+  if(buttons[but_unclench].isPressed()){
+    i++;
+    if(i >= 2){
+      i = 0;
+    }
     //clear();
-    unclamp(ST77XX_GREEN, 20);
+    unclench(color[i], 20);
+   
+    p.clamp_unclench = 1;
   }
   //Зажать
-  if(buttons[but_unclamp].fell()){
+  else if (buttons[CLAMP].isPressed()){
+    i++;
+    if(i >= 2){
+      i = 0;
+    }
      //clear();
-     clamp(ST77XX_GREEN, 50);
+     clamp(color[i], 50);
+     p.clamp_unclench = 2;
   }
-
+  else{
+    p.clamp_unclench = 0;
+  }
 }
 //Обороты мотора
 void MOTOR_RPM_BUT(){
@@ -124,6 +132,7 @@ void MOTOR_RPM_BUT(){
     } 
      MOTOR(DVS_RPM, ST77XX_WHITE);
   }
+  p.rpm_dvs = DVS_RPM;
 }
  //вкл выкл вибр
 void VIBR_ON_OFF(){
@@ -137,6 +146,7 @@ void VIBR_ON_OFF(){
     flag = !flag;
     state_Vibr(flag);
   }  
+  p.vibr_pow = flag;
 }
 // АМПЛИТУДА
 void AMPL(){
@@ -153,13 +163,15 @@ void AMPL(){
       gap = 20;
     }
     AMP_Show(gap, color);
+     p.amplituda = gap;
   }
   if(buttons[AMPL_MINUS].fell()){
     gap--;
     if(gap < 0){
       gap = 0;
     }
-    AMP_Show(gap, color);
+     p.amplituda = gap;
+    AMP_Show(gap, color);   
   }
 }
 uint16_t PIN_VIBR_COUNT(){ 
@@ -177,7 +189,7 @@ uint16_t PIN_VIBR_COUNT(){
       ema = ema + ((int32_t)raw - (int32_t)ema) / 4;
     }
   }
-  
+  p.vibr_analog = ema;
   return map((uint16_t)ema, 0, 1023, 0, 410);
 }
 

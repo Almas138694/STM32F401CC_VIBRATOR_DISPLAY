@@ -13,7 +13,11 @@
 uint16_t amp = 0;
 bool show_disp = true;
 unsigned long tim = 0;
+unsigned long tim_mes = 0;
+pin_config p = {};
+
 void setup() {
+   
   //инициализация дисплея
   display_init();
   //инициализация радио
@@ -30,14 +34,19 @@ void loop() {
   up_BUT();
   BUT_POW();
   starter();
-  unclamp_CLAMP();
-  MOTOR_RPM_BUT();
+  unclench_CLAMP();
   MOTOR_RPM_BUT();
   VIBR_ON_OFF();
   VIBR();
   AMPL();
-  TX_messeng();
+  if(millis()-tim_mes >= 1500){
+    TX_messeng(p);
+    tim_mes = millis();
+  }
+    
   if(millis() - tim >= 1000){
+    //TX_test();
     show_display();
+    tim = millis();
   }
 }

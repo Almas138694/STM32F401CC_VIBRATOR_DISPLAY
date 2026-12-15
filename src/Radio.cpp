@@ -21,64 +21,42 @@ void radio_init(){
     while (1) delay(10);
   }
 
-  Serial.print("RF connected: ");
-  Serial.println(radio.isChipConnected() ? "YES" : "NO");
-
   // radio.setChannel(0x6f);
   radio.setAutoAck(true);     // без ACK — write не блокируется
-  radio.setRetries(0,0);
-  radio.setDataRate(RF24_1MBPS);
-  radio.setPALevel(RF24_PA_MIN);
+  radio.setRetries(15,15);
+  radio.setChannel(76);
+  radio.setDataRate(RF24_250KBPS); // RF24_250KBPS / RF24_1MBPS / RF24_2MBPS
+  radio.setPALevel(RF24_PA_LOW);
   radio.openWritingPipe(pipe);
  
 // Открываем трубу на приём (для обоих)
   //radio.openReadingPipe(1, pipe);
   // И трубу на передачу (тоже одинаковую)
   radio.openWritingPipe(pipe);
-  radio.startListening();
+   radio.stopListening();
 }
 
-// uint8_t calc_crc(const Radio& p) {
-//   uint8_t crc = 0;
-//   const uint8_t* bytes = reinterpret_cast<const uint8_t*>(&p);
-//   for (uint8_t i = 0; i < sizeof(Radio) - 1; i++) {  // поле crc не считаем
-//     crc ^= bytes[i];
-//   }
-//   return crc;
-// }
 void RX_line()
 {
  
 }
 //передача массива
-void TX_messeng(){
-  radio.stopListening();
-  bool ok = radio.write(&BTN_PINS, sizeof(BTN_PINS));
+void TX_messeng(const pin_config& p){
+ 
+  bool ok = radio.write(&p, sizeof(p));
   if(ok){
     TX_mes_inf(0);
   }
   else{
     TX_mes_inf(1);
   }
-  radio.startListening();
+  // radio.startListening();
 }
-// Отправка только при изменении
-// bool TX_struct(Radio& p) {
-//   static Radio last = {0};
-//   static bool first = true;
+void TX_test()
+{
+  char msg[32];
+  snprintf(msg, sizeof(msg), "Hello from Node %d", 1);
 
-//   if (!first && memcmp(&p, &last, sizeof(Radio)) == 0) return true;
+  radio.write(&msg, strlen(msg) + 1);
 
-//   p.seq++;
-//   p.crc = calc_crc(p);                  // вписали crc перед отправкой
-
-//   bool ok = radio.write(&p, sizeof(p)); // передатчику startListening не нужен
-
-//   if (ok) { last = p; first = false; }
-//   return ok;
-// }
-
-// void TX_strukt(Radio &r, uint8_t)
-// {
-
-// }
+}

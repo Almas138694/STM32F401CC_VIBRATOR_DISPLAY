@@ -96,7 +96,7 @@ void STARTER_show(bool flag)
   }
 }
 //<--|--> Розжим
-void unclamp(uint16_t color, long Bar){
+void unclench(uint16_t color, long Bar){
 tft.fillRect(10, 93, 130, 40, ST77XX_BLACK);
 int cx = 55;      // центр (бывший x курсора)
 int cy = 100;       // y — центр стрелки (базовая линия текста была на 10, линии ставим на 16)
