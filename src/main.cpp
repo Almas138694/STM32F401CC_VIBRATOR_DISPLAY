@@ -44,7 +44,7 @@ void loop() {
     tim_mes = millis();
   }
     
-  if(millis() - tim >= 1000){
+  if(millis() - tim >= 200){
     //TX_test();
     show_display();
     tim = millis();
