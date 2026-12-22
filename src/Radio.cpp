@@ -26,11 +26,11 @@ void radio_init(){
   radio.setRetries(15,15);
   radio.setChannel(76);
   radio.setDataRate(RF24_250KBPS); // RF24_250KBPS / RF24_1MBPS / RF24_2MBPS
-  radio.setPALevel(RF24_PA_LOW);
+  radio.setPALevel(RF24_PA_MAX);
   radio.openWritingPipe(pipe);
  
 // Открываем трубу на приём (для обоих)
-  //radio.openReadingPipe(1, pipe);
+  radio.openReadingPipe(1, pipe);
   // И трубу на передачу (тоже одинаковую)
   radio.openWritingPipe(pipe);
    radio.stopListening();
@@ -51,12 +51,4 @@ void TX_messeng(const pin_config& p){
     TX_mes_inf(1);
   }
   // radio.startListening();
-}
-void TX_test()
-{
-  char msg[32];
-  snprintf(msg, sizeof(msg), "Hello from Node %d", 1);
-
-  radio.write(&msg, strlen(msg) + 1);
-
 }

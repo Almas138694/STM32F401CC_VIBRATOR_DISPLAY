@@ -39,7 +39,7 @@ void loop() {
   VIBR_ON_OFF();
   VIBR();
   AMPL();
-  if(millis()-tim_mes >= 1500){
+  if(millis()-tim_mes >= 600){
     TX_messeng(p);
     tim_mes = millis();
   }
