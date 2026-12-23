@@ -31,17 +31,20 @@ void setup() {
 }
 
 void loop() {  
-  up_BUT();
-  BUT_POW();
-  starter();
-  unclench_CLAMP();
-  MOTOR_RPM_BUT();
-  VIBR_ON_OFF();
-  VIBR();
-  AMPL();
-  if(millis()-tim_mes >= 600){
-    TX_messeng(p);
-    tim_mes = millis();
+     up_BUT();
+     BUT_POW();
+     starter();
+     unclench_CLAMP();
+     MOTOR_RPM_BUT();
+     VIBR_ON_OFF();
+     VIBR();
+     AMPL();
+     //прием сообщения
+     RX_line();
+     //Отправка сообщения
+     if(millis()-tim_mes >= 600){
+     TX_messeng(p);
+     tim_mes = millis();
   }
     
   if(millis() - tim >= 200){

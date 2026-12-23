@@ -12,7 +12,7 @@ SPIClass SPI_2(nRF_MOSI, nRF_MISO, nRF_SCK);
 
 RF24 radio(RF_CE, RF_CSN);        // CE, CSN
 const uint64_t pipe = 0xAABBCCDD11LL;
-
+extern sendingMessage rx = {0};
 //Настройки радио
 void radio_init(){
     SPI_2.begin();
@@ -33,16 +33,18 @@ void radio_init(){
   radio.openReadingPipe(1, pipe);
   // И трубу на передачу (тоже одинаковую)
   radio.openWritingPipe(pipe);
-   radio.stopListening();
+   radio.startListening();
 }
 
 void RX_line()
 {
- 
+  if(radio.available()){
+    radio.read(&rx, sizeof(rx));
+  } 
 }
 //передача массива
 void TX_messeng(const pin_config& p){
- 
+  radio.stopListening();
   bool ok = radio.write(&p, sizeof(p));
   if(ok){
     TX_mes_inf(0);
@@ -50,5 +52,5 @@ void TX_messeng(const pin_config& p){
   else{
     TX_mes_inf(1);
   }
-  // radio.startListening();
+   radio.startListening();
 }

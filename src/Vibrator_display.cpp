@@ -271,9 +271,9 @@ void onboard_monitor( int Transmission, uint16_t color_TR,  int HYD_t, uint16_t 
 //обновление и показ дисплея
 void show_display(){
   //Количество топлива в баке и гидравлики
-  HYDRAULICS_FUL_TANK(50, ST77XX_GREEN, 20, ST77XX_GREEN);  
+  HYDRAULICS_FUL_TANK(rx.fulTank_V, ST77XX_GREEN, rx.hydraulic_V, ST77XX_GREEN);  
 //ТЕМПЕРАТУРА трансмисии, температура гидравлики
-  onboard_monitor(20, ST77XX_GREEN,  20, ST77XX_GREEN, 30, ST77XX_GREEN);
+  onboard_monitor(rx.TFT_t, ST77XX_GREEN,  rx.HYDR_t, ST77XX_GREEN, rx.DVS_t, ST77XX_GREEN);
 }
 
 void TX_mes_inf(uint8_t answer)
