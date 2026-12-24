@@ -49,3 +49,6 @@ void VIBR();
 void show_display();
 //TX передача вывод сообщения
 void TX_mes_inf(uint8_t answer);
+
+//-------------------потеря связи с приемником -----------------------------
+void RX_mes_inf(bool reception);

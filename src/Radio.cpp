@@ -12,7 +12,7 @@ SPIClass SPI_2(nRF_MOSI, nRF_MISO, nRF_SCK);
 
 RF24 radio(RF_CE, RF_CSN);        // CE, CSN
 const uint64_t pipe = 0xAABBCCDD11LL;
-extern sendingMessage rx = {0};
+sendingMessage rx = {0};
 //Настройки радио
 void radio_init(){
     SPI_2.begin();
@@ -23,24 +23,37 @@ void radio_init(){
 
   // radio.setChannel(0x6f);
   radio.setAutoAck(true);     // без ACK — write не блокируется
-  radio.setRetries(15,15);
+  //radio.setRetries(15,15);
   radio.setChannel(76);
   radio.setDataRate(RF24_250KBPS); // RF24_250KBPS / RF24_1MBPS / RF24_2MBPS
   radio.setPALevel(RF24_PA_MAX);
-  radio.openWritingPipe(pipe);
  
 // Открываем трубу на приём (для обоих)
   radio.openReadingPipe(1, pipe);
-  // И трубу на передачу (тоже одинаковую)
   radio.openWritingPipe(pipe);
+  // И трубу на передачу (тоже одинаковую)
+
    radio.startListening();
 }
 
 void RX_line()
-{
-  if(radio.available()){
+{  
+  static uint32_t lastRx = 0;   // время последнего приёма
+  static bool connected = false; // текущее состояние (чтобы не дёргать RX_mes_inf каждый цикл)
+
+  if (radio.available()) {
     radio.read(&rx, sizeof(rx));
-  } 
+    lastRx = millis();
+    if (!connected) {
+      connected = true;
+      RX_mes_inf(true);
+    }
+  }
+
+  if (connected && (millis() - lastRx >= 2000)) {
+    connected = false;
+    RX_mes_inf(false);
+  }
 }
 //передача массива
 void TX_messeng(const pin_config& p){

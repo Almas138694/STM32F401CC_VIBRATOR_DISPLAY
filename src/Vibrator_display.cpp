@@ -275,7 +275,7 @@ void show_display(){
 //ТЕМПЕРАТУРА трансмисии, температура гидравлики
   onboard_monitor(rx.TFT_t, ST77XX_GREEN,  rx.HYDR_t, ST77XX_GREEN, rx.DVS_t, ST77XX_GREEN);
 }
-
+//------------------- Сообщение доставлено---------------------------------------
 void TX_mes_inf(uint8_t answer)
 {
   if(answer == 0){
@@ -289,5 +289,20 @@ void TX_mes_inf(uint8_t answer)
     u8g2.setForegroundColor(ST77XX_WHITE);           // белый
     u8g2.setCursor(1, 20);
     u8g2.print("TX NOT");
+  }
+}
+//-------------------потеря связи с приемником -----------------------------
+void RX_mes_inf(bool reception){
+  if(reception){
+    u8g2.setFont(u8g2_font_10x20_mf); 
+    u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+    u8g2.setCursor(250, 20);
+    u8g2.print("RX OK ");
+  }
+  else{
+    u8g2.setFont(u8g2_font_10x20_mf); 
+    u8g2.setForegroundColor(ST77XX_WHITE);           // белый
+    u8g2.setCursor(250, 20);
+    u8g2.print("RX NOT");
   }
 }
