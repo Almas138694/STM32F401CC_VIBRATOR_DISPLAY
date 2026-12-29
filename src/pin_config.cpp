@@ -67,7 +67,7 @@ void starter()
 // Зажим разжим
 void unclench_CLAMP(){
   static bool onse = false;
-  uint16_t color[] = {ST77XX_RED, ST77XX_GREEN};
+  uint16_t color[] = {ST77XX_CYAN, ST77XX_GREEN};
   static uint8_t i = 0;
   if(!onse){    
     clamp(ST77XX_GREEN, 20);
@@ -134,7 +134,7 @@ void MOTOR_RPM_BUT(){
   }
   p.rpm_dvs = DVS_RPM;
 }
- //вкл выкл вибр
+ //================== вкл выкл вибр ===============
 void VIBR_ON_OFF(){
   static bool onse = false;
   if(!onse){
@@ -148,31 +148,31 @@ void VIBR_ON_OFF(){
   }  
   p.vibr_pow = flag;
 }
-// АМПЛИТУДА
+//================ АМПЛИТУДА =====================
 void AMPL(){
   static int8_t gap = 0;
   static bool onse = false;
-  uint16_t color = ST77XX_GREEN;
+  uint16_t color[] = {ST77XX_GREEN, ST77XX_YELLOW};
+  static uint8_t i = 0;
   if(!onse){
-    AMP_Show(0, color);
+    AMP_Show(color[0]);
     onse = true;
   }
-  if(buttons[AMPL_PLUS].fell()){
-    gap++;
-    if(gap > 20){
-      gap = 20;
-    }
-    AMP_Show(gap, color);
-     p.amplituda = gap;
+  if(buttons[AMPL_PLUS].isPressed()){
+    i++;
+    if(i > 1)i = 0;
+
+    drawPlus(255, 170, color[i]);
+    p.amplituda = 1;
   }
-  if(buttons[AMPL_MINUS].fell()){
-    gap--;
-    if(gap < 0){
-      gap = 0;
-    }
-     p.amplituda = gap;
-    AMP_Show(gap, color);   
+  else if(buttons[AMPL_MINUS].isPressed()){
+    i--;
+    if(i >= 1)i = 1;
+    drawPlus(255, 170, ST77XX_BLACK);
+    drawMinus(255, 170, color[i]);
+    p.amplituda = 2;
   }
+  else p.amplituda = 0;
 }
 uint16_t PIN_VIBR_COUNT(){ 
   static uint32_t ema = 0;
@@ -188,8 +188,7 @@ uint16_t PIN_VIBR_COUNT(){
     } else {
       ema = ema + ((int32_t)raw - (int32_t)ema) / 4;
     }
-  }
-  p.vibr_analog = ema;
-  return map((uint16_t)ema, 0, 1023, 0, 410);
+  }  
+  return  map((uint16_t)ema, 0, 1023, 0, 410);
 }
 

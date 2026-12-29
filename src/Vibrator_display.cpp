@@ -162,6 +162,7 @@ void state_Vibr(bool state){
 void VIBR(){
   //Вывод значений потенциометра
   uint16_t amp = PIN_VIBR_COUNT();
+   p.vibr_analog = amp;
   static uint16_t flag_amp = 0xFFFF;
   if(amp == flag_amp){    
     return;
@@ -175,19 +176,28 @@ void VIBR(){
 }
 
 // АМПЛИТУДА
-void AMP_Show ( int8_t AMP_count, uint16_t color_AMP){
+void AMP_Show ( /*int8_t AMP_count,*/ uint16_t color_AMP){
   //линия 
   tft.fillRect(0, 145, tft.width(), 1, ST77XX_ORANGE);
   //Амплитуда
   u8g2.setFont(u8g2_font_10x20_mf); 
   u8g2.setForegroundColor(ST77XX_WHITE);           // белый
-  u8g2.setCursor(225, 165);
-  u8g2.print("AMPL MM");
+  u8g2.setCursor(235, 165);
+  u8g2.print("AMPL");
 
-  u8g2.setForegroundColor(color_AMP);
-  u8g2.setCursor(255, 185);
-  u8g2.print( AMP_count );
-  u8g2.println(" ");
+  // u8g2.setForegroundColor(color_AMP);
+  // u8g2.setCursor(255, 185);
+  // u8g2.print( AMP_count );
+  // u8g2.println(" ");
+}
+//=======================плюс минус=====================
+void drawPlus(int16_t x, int16_t y, uint16_t color) {
+  tft.fillRect(x + 4, y + 0,  2, 20, color);  // вертикальная линия
+  tft.fillRect(x - 5, y + 9, 20,  2, color);   // перекладина
+}
+
+void drawMinus( int16_t x, int16_t y, uint16_t color) {
+  tft.fillRect(x - 5, y + 9, 20, 2, color);
 }
 //ДВИГАТЕЛь
 void MOTOR(uint16_t RPM, uint16_t color_RPM){
@@ -306,3 +316,4 @@ void RX_mes_inf(bool reception){
     u8g2.print("RX NOT");
   }
 }
+

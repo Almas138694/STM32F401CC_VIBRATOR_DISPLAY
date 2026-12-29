@@ -29,10 +29,14 @@ void unclench(uint16_t color, long Bar);
 
 //-->|<-- Зажим
 void clamp(uint16_t color, long Bar);
-
-// Показ амплитуды
-void AMP_Show ( int8_t AMP_count, uint16_t color_AMP);
-
+//--------------------------------------------------------------
+//=============== Показ амплитуды  ========================== //|
+void AMP_Show ( /*int8_t AMP_count,*/ uint16_t color_AMP);    //|
+//================== Плюс минус ==========================    //|
+void drawPlus( int16_t x, int16_t y, uint16_t color);         //|
+//минус                                                       //|
+void drawMinus(int16_t x, int16_t y, uint16_t color);         //|
+//---------------------------------------------------------------
 //ДВИГАТЕЛь, ТЕМПЕРАТУРА ДВИГАТЕЛЯ
 void MOTOR(uint16_t RPM, uint16_t color_RPM);
 
